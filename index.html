@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142017">
+<title>PulaTech Atlas — Learn, plan, build.</title>
+<style>
+:root{--forest:#142017;--forest2:#1b2a1e;--paper:#f6f5f0;--white:#fff;--ink:#1a231b;--muted:#747c71;--line:#e5e6df;--leaf:#b9d48d;--gold:#deba76;--sans:Inter,"Segoe UI",Arial,sans-serif;--display:"Trebuchet MS",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px var(--sans);-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}header{height:64px;background:rgba(20,32,23,.97);color:white;position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff1c;backdrop-filter:blur(14px)}.nav{height:100%;width:min(1240px,calc(100% - 44px));margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{color:white;text-decoration:none;display:flex;align-items:center;gap:9px;font-weight:750;letter-spacing:.3px}.logo{display:grid;place-items:center;width:29px;height:29px;background:var(--leaf);color:var(--forest);border-radius:9px;font-weight:800}.brand span:last-child{color:#c0c9bb;font-weight:450}.navlinks{display:flex;align-items:center;gap:22px}.navlinks a{color:#d0d6cc;text-decoration:none;font-size:11px}.navlinks a:hover{color:var(--leaf)}.pill{border:1px solid #ffffff30;padding:7px 10px;border-radius:20px;color:#e4eadf;font-size:10px}.pill b{color:var(--leaf)}
+.hero{background:radial-gradient(ellipse at 75% 48%,#344732 0,transparent 36%),linear-gradient(118deg,#142017,#17261a 65%,#1d2c20);color:white;overflow:hidden}.hero-in{min-height:410px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:28px;padding-top:35px;padding-bottom:35px}.eyebrow{font:9px var(--mono);letter-spacing:1.25px;text-transform:uppercase;color:#74806e}.hero .eyebrow{color:#c0c9bb}.hero h1{font:600 clamp(40px,5.4vw,65px)/1.05 var(--display);letter-spacing:-3px;margin:17px 0}.hero h1 em{font-style:normal;color:var(--leaf)}.hero p{max-width:465px;color:#bac3b6;font-size:13px;line-height:1.85}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.btn{border:1px solid var(--line);border-radius:5px;background:white;color:#273128;padding:10px 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-size:11px;font-weight:650;transition:.16s}.btn:hover{transform:translateY(-1px);border-color:#a8bb97}.btn.lime{background:var(--leaf);border-color:var(--leaf);color:#152017}.btn.dark{background:transparent;color:#fff;border-color:#657265}.hero-svg{width:100%;filter:drop-shadow(0 20px 40px #080d0988);animation:drift 6s ease-in-out infinite}.@keyframes drift{50%{transform:translateY(-8px)}}.intro-strip{background:white;border-bottom:1px solid var(--line)}.intro-inner{display:grid;grid-template-columns:repeat(4,1fr)}.intro-item{padding:15px;border-right:1px solid var(--line)}.intro-item:first-child{border-left:1px solid var(--line)}.intro-item b{font-size:12px}.intro-item small{display:block;font-size:9px;color:var(--muted);line-height:1.5;margin-top:4px}
+section{scroll-margin-top:76px}.section{padding:67px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:23px}.section-head h2{font:600 clamp(25px,3.4vw,36px)/1.15 var(--display);letter-spacing:-1.3px;margin:8px 0 0}.section-head p{max-width:420px;font-size:11px;line-height:1.8;color:var(--muted);margin:0}.learn-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.learn-card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}.diagram{height:205px;background:#e9ede4;display:grid;place-items:center;padding:14px}.diagram svg{max-width:100%;height:100%}.learn-body{padding:17px 19px}.learn-body h3{font:600 17px var(--display);margin:7px 0}.learn-body p{font-size:10.5px;line-height:1.75;color:var(--muted);margin:0}.source-link{color:#496541;text-decoration:underline;text-underline-offset:2px}
+.builder{background:#eceee7}.builder-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:15px;align-items:start}.card{background:white;border:1px solid #e0e2db;border-radius:7px}.build-main{overflow:hidden}.build-top{padding:16px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center}.build-top h3{margin:0;font:600 14px var(--display)}.build-top p{font-size:10px;color:var(--muted);margin:4px 0 0}.currency{font:9px var(--mono);padding:7px 9px;border:1px solid var(--line);border-radius:4px;color:#5f6b5c}.quiz{padding:17px 19px;background:#f3f5ef;border-bottom:1px solid var(--line)}.quiz-title{display:flex;justify-content:space-between;gap:12px;align-items:center}.quiz-title b{font-size:11px}.quiz-title small{font-size:9px;color:var(--muted)}.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}.preset{padding:8px 10px;border:1px solid #dce1d7;background:white;border-radius:4px;color:#485447;font-size:9px}.preset:hover,.preset.active{background:#1e2d20;color:white;border-color:#1e2d20}.quiz-foot{font-size:9px;color:#778071;margin:9px 0 0;line-height:1.6}
+.parts{padding:5px 19px 15px}.part{display:grid;grid-template-columns:112px minmax(0,1fr) 86px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #eff0eb}.part-name{font-size:10px;font-weight:700}.part-name small{display:block;font-size:8px;color:#899184;font-weight:450;margin-top:3px;line-height:1.4}.part select{width:100%;min-width:0;height:34px;padding:0 8px;border:1px solid #e0e3dc;background:white;border-radius:4px;color:#414a40;font-size:9px}.part-price{text-align:right;font:10px var(--mono);color:#445342}.custom-price{display:block;text-align:right;margin-top:4px;font:8px var(--sans);color:#8b9187}.price-input{width:77px;height:28px;border:1px solid #dfe3db;border-radius:4px;padding:0 6px;text-align:right;color:#53674e;background:#f9faf7;font:9px var(--mono)}
+.summary{position:sticky;top:80px;overflow:hidden}.summary-head{padding:16px 17px;background:var(--forest);color:white}.summary-head .eyebrow{color:#a9ba9d}.summary-head h3{font:600 16px var(--display);margin:6px 0 0}.summary-total{font:600 30px var(--display);letter-spacing:-1px;color:var(--leaf);margin-top:12px}.summary-total small{font:9px var(--sans);letter-spacing:0;color:#b6c0b3}.budget-bar{height:5px;background:#364137;border-radius:5px;margin-top:11px;overflow:hidden}.budget-fill{height:100%;width:0;background:var(--leaf);transition:width .2s}.budget-label{display:flex;justify-content:space-between;color:#c0c9bb;font-size:9px;margin-top:6px}.stats-box{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:13px}.mini-stat{padding:10px;background:#f5f6f2;border-radius:4px}.mini-stat small{font-size:8px;color:#7d8579;display:block}.mini-stat b{font-size:11px;display:block;margin-top:5px}.rating{padding:2px 13px 14px}.rating-title{font-size:10px;font-weight:700;margin:0 0 8px}.score-row{display:grid;grid-template-columns:74px 1fr 30px;align-items:center;gap:7px;padding:5px 0}.score-row label{font-size:9px;color:#687165}.meter{height:5px;border-radius:5px;background:#eaede7;overflow:hidden}.meter span{display:block;height:100%;width:0;background:#739166;border-radius:5px;transition:width .2s}.score-row output{font:9px var(--mono);text-align:right;color:#52644e}.verdict{margin:0 13px 13px;padding:11px;background:#edf2e8;border-left:2px solid #87a879;border-radius:2px;font-size:9px;line-height:1.6;color:#566250}.compat{padding:13px;border-top:1px solid var(--line)}.compat h4{font-size:10px;margin:0 0 8px}.check{font-size:9px;line-height:1.55;padding:5px 0;color:#5c6a56}.check.warn{color:#9b6734}.check.error{color:#a3483e}.check:before{content:"✓";font-weight:800;color:#6a895b;margin-right:7px}.check.warn:before{content:"!";color:#ae7539}.check.error:before{content:"×";color:#b3483e}.summary-actions{padding:0 13px 14px;display:flex;flex-wrap:wrap;gap:6px}.summary-actions .btn{flex:1;font-size:9px;padding:9px 7px}
+.parts-note{font-size:9px;color:#838a80;line-height:1.65;padding:0 19px 14px}.quiet{font-size:9px;line-height:1.7;color:#858c81}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.guide{border:1px solid var(--line);background:white;text-align:left;padding:14px;border-radius:5px;color:var(--ink);transition:.16s}.guide:hover{transform:translateY(-2px);border-color:#9caf8e}.guide b{display:block;font-size:11px;margin:8px 0 4px}.guide span{display:block;font-size:9px;line-height:1.6;color:var(--muted)}.guide i{font-style:normal;font-size:17px;color:#738d65}
+.preset-results{margin-top:13px;padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:5px;font-size:10px;line-height:1.7;display:none}.preset-results.visible{display:block}.preset-results strong{display:block;font-size:11px;margin-bottom:4px}
+.market{background:white}.market-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.market-card{padding:15px;border:1px solid var(--line);border-radius:5px}.market-card h3{font-size:11px;margin:0}.market-card .market-price{font:600 21px var(--display);letter-spacing:-.5px;margin:11px 0 4px}.market-card p{font-size:9px;line-height:1.65;color:var(--muted);margin:0}.market-card a{display:inline-block;margin-top:9px;font-size:9px;color:#4c7044}.market-note{margin-top:13px;padding:12px 14px;background:#f3f4ef;border-radius:4px;font-size:9px;line-height:1.7;color:#687064}
+footer{background:var(--forest);color:#c2ccbd;padding:20px 0}.foot{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:9px}
+.dialog-bg{display:none;position:fixed;inset:0;z-index:20;background:#101910a8;place-items:center;padding:20px}.dialog-bg.open{display:grid}.dialog{max-width:480px;width:100%;background:white;border-radius:7px;padding:20px}.dialog h3{font:600 17px var(--display);margin:0 0 8px}.dialog p{font-size:10px;line-height:1.7;color:#737c70}.dialog-buttons{display:flex;justify-content:flex-end;gap:7px;margin-top:15px}
+@media(max-width:760px){.hero-in{grid-template-columns:1fr .8fr;gap:6px}.hero h1{font-size:51px}.builder-grid{grid-template-columns:1fr}.summary{position:static}.guides{grid-template-columns:1fr 1fr}.part{grid-template-columns:90px 1fr 75px}.intro-item{padding:12px 9px}.navlinks{gap:12px}}
+@media(max-width:540px){.wrap{width:calc(100% - 34px)}.nav{width:calc(100% - 30px)}.navlinks{gap:10px}.navlinks a{font-size:9px}.navlinks a:nth-child(2){display:none}.pill{font-size:8px;padding:6px 8px}.hero-in{grid-template-columns:1fr;padding-top:39px;padding-bottom:18px}.hero h1{font-size:53px}.hero-art{height:220px}.hero-svg{height:220px}.intro-inner{grid-template-columns:1fr 1fr}.intro-item:nth-child(3){border-left:1px solid var(--line)}.section{padding:48px 0}.section-head{display:block}.section-head p{margin-top:11px}.learn-grid{grid-template-columns:1fr}.diagram{height:180px}.guides{grid-template-columns:1fr}.part{grid-template-columns:74px minmax(0,1fr) 74px;gap:6px}.part-name{font-size:9px}.part select{font-size:8px}.build-top{align-items:flex-start}.price-input{width:69px}.summary-actions .btn{flex-basis:40%}.market-grid{grid-template-columns:1fr}.foot{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media print{header,.hero,.learn,.market,.quiz,.summary-actions,.presets{display:none!important}body{background:#fff}.builder{background:#fff}.builder-grid{display:block}.summary{position:static}.parts{padding-top:0}.part select{border:0;appearance:none}.build-main,.summary{break-inside:avoid}.section{padding:5px 0}}
+</style>
+</head>
+<body>
+<header><nav class="nav" aria-label="Main navigation">
+  <a class="brand" href="#top"><span class="logo">P</span><span>PULATECH <span>· Atlas & Build</span></span></a>
+  <div class="navlinks"><a href="#learn">Learn</a><a href="#builder">Build a PC</a><a href="#starter">Help me choose</a><a href="#market">Local price guide</a><span class="pill"><b>●</b> Botswana · Everywhere</span></div>
+</nav></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hero-in">
+  <div><div class="eyebrow">A clear start to your next computer</div><h1>Think it.<br><em>Build it.</em></h1>
+    <p>Learn what goes inside a PC, plan a parts list that makes sense, and take a clear estimate with you to the tech shop. First build or hundredth: welcome.</p>
+    <div class="actions"><a class="btn lime" href="#builder">Plan my computer ↓</a><a class="btn dark" href="#starter">Help me choose</a></div>
+  </div>
+  <svg class="hero-svg" viewBox="0 0 480 330" role="img" aria-label="Illustration of an open custom desktop computer with processor, memory and graphics card">
+    <defs><linearGradient id="pcCase" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#384b38"/><stop offset="1" stop-color="#1b2b1d"/></linearGradient><radialGradient id="fan"><stop stop-color="#c4dc9c" stop-opacity=".6"/><stop offset="1" stop-color="#95b578" stop-opacity=".05"/></radialGradient></defs>
+    <g transform="translate(35 25)">
+      <path d="M60 30 365 7l39 25v230L70 283l-10-20z" fill="#111912" stroke="#87947b" stroke-width="2"/>
+      <path d="M60 30 335 15v221L70 260z" fill="url(#pcCase)" stroke="#72836b"/>
+      <path d="M335 15l69 17v230l-69-26z" fill="#1a291d" stroke="#65755d"/>
+      <path d="M80 47 317 35v188L87 237z" fill="#17251a" stroke="#8fa47d"/>
+      <path d="M91 59 186 54v91l-91 6z" fill="#243927" stroke="#9db48a"/>
+      <rect x="112" y="70" width="50" height="45" rx="3" fill="#18271a" stroke="#bad492"/><path d="M119 78h36v28h-36z" fill="#3a5035" stroke="#93ad79"/>
+      <text x="137" y="124" text-anchor="middle" fill="#c9d9b7" font-size="7" font-family="monospace">CPU</text>
+      <g fill="#9bb582"><rect x="174" y="62" width="12" height="52" rx="2"/><rect x="190" y="61" width="12" height="52" rx="2"/><rect x="206" y="60" width="12" height="52" rx="2"/></g>
+      <text x="196" y="126" text-anchor="middle" fill="#c9d9b7" font-size="7" font-family="monospace">RAM</text>
+      <path d="m110 169 157-9v45l-155 10z" fill="#354b34" stroke="#aac58e"/>
+      <circle cx="143" cy="189" r="18" fill="url(#fan)" stroke="#94ad7b"/><circle cx="143" cy="189" r="7" fill="#abc48d"/>
+      <circle cx="188" cy="186" r="18" fill="url(#fan)" stroke="#94ad7b"/><circle cx="188" cy="186" r="7" fill="#abc48d"/>
+      <circle cx="234" cy="183" r="18" fill="url(#fan)" stroke="#94ad7b"/><circle cx="234" cy="183" r="7" fill="#abc48d"/>
+      <path d="m74 251 264-24" stroke="#bfaa75" stroke-width="5" stroke-dasharray="9 5"/>
+      <path d="M351 63h36M351 72h36" stroke="#a4b091" stroke-width="2"/>
+      <text x="362" y="112" transform="rotate(3 362 112)" fill="#9aa991" font-size="8" font-family="monospace">BUILD 01</text>
+      <path d="M90 269v10m247-32v10" stroke="#aabb9b" stroke-width="3"/>
+    </g>
+  </svg>
+</div></section>
+
+<div class="intro-strip"><div class="wrap intro-inner">
+  <div class="intro-item"><b>Start with a goal</b><small>Office, creative work, games, or a bit of everything.</small></div>
+  <div class="intro-item"><b>See every estimate</b><small>Parts and optional extras add up as you build.</small></div>
+  <div class="intro-item"><b>Check compatibility</b><small>Catch common fit and power mismatches early.</small></div>
+  <div class="intro-item"><b>Take it to the shop</b><small>Save or print your parts list and budget.</small></div>
+</div></div>
+
+<section class="section wrap learn" id="learn">
+  <div class="section-head"><div><div class="eyebrow">01 · The essentials</div><h2>What goes into a computer?</h2></div><p>A few well-matched parts make one useful whole. Here's what each one does, in plain language.</p></div>
+  <div class="learn-grid">
+    <article class="learn-card"><div class="diagram"><svg viewBox="0 0 400 180" role="img" aria-label="Illustration of processor and motherboard"><rect x="50" y="23" width="297" height="133" rx="8" fill="#243626"/><path d="M72 46h60v50H72zm77 15h61v43h-61zm95-13h48v65h-48z" fill="#1a281c" stroke="#94ab7c"/><rect x="83" y="55" width="36" height="32" rx="2" fill="#425c3c" stroke="#bfd39c"/><path d="M72 120h226m-215-6v26m25-26v26m25-26v26m25-26v26m25-26v26m25-26v26m25-26v26m25-26v26" stroke="#bdaa75" stroke-width="3"/><path d="M131 70h18m-18 15h25m36-28h27m-27 36h27m-78 17v12h130v-12" fill="none" stroke="#adca8d" stroke-width="2"/><text x="96" y="103" fill="#576f4e" text-anchor="middle" font-size="8" font-family="monospace">CPU</text><text x="265" y="91" fill="#bdcdb4" text-anchor="middle" font-size="9" font-family="monospace">MOTHERBOARD</text></svg></div><div class="learn-body"><div class="eyebrow">The coordinator</div><h3>CPU · processor</h3><p>Runs instructions and coordinates work. A faster CPU can help with demanding tasks, but it works best with enough memory and storage. Check its socket and motherboard support before buying.</p></div></article>
+    <article class="learn-card"><div class="diagram"><svg viewBox="0 0 400 180" role="img" aria-label="Illustration of PC memory and graphics card"><rect x="52" y="47" width="286" height="92" rx="6" fill="#233626" stroke="#91a47b"/><rect x="68" y="60" width="37" height="52" rx="3" fill="#435b3b"/><rect x="118" y="60" width="37" height="52" rx="3" fill="#435b3b"/><rect x="168" y="60" width="37" height="52" rx="3" fill="#435b3b"/><rect x="218" y="60" width="37" height="52" rx="3" fill="#435b3b"/><rect x="268" y="60" width="37" height="52" rx="3" fill="#435b3b"/><path d="M73 71h27m-27 10h27m-27 10h27m-27 10h27m22-30h27m-27 10h27m-27 10h27m-27 10h27M68 140v14h16v-9h16v9h17v-9h16v9h16v-9h17v9h16v-9h16v9h16v-9h16v9h16v-9h16v9h17v-14" fill="#bba875"/><path d="M163 24h78" stroke="#829477" stroke-width="1"/><text x="201" y="20" text-anchor="middle" font-size="10" fill="#71816a" font-family="monospace">MEMORY MODULE · RAM</text></svg></div><div class="learn-body"><div class="eyebrow">The workspace</div><h3>RAM · working memory</h3><p>Holds the information your open apps are using. More RAM helps with large projects and many apps at once. Unlike an SSD, RAM does not keep saved files after the PC is switched off.</p></div></article>
+  </div>
+</section>
+
+<section class="section builder" id="builder">
+  <div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">02 · Your build bench</div><h2>Design a PC that fits your life.</h2></div><p>Pick a starting point below, then adjust parts and prices. The estimator checks common desktop compatibility and adds up an itemized shop list.</p></div>
+    <div class="builder-grid">
+      <article class="card build-main">
+        <div class="build-top"><div><h3>Your custom build</h3><p>Every part, in one place. Change any selection at any time.</p></div><span class="currency">PULA · BWP</span></div>
+        <div class="quiz"><div class="quiz-title"><b>Want a sensible starting point?</b><small>Choose the closest match.</small></div>
+          <div class="presets" id="presets">
+            <button class="preset" data-preset="family">📷 Photos &amp; everyday</button>
+            <button class="preset" data-preset="office">📊 Office &amp; study</button>
+            <button class="preset" data-preset="code">💻 Coding</button>
+            <button class="preset" data-preset="edit">🎬 Photo &amp; video editing</button>
+            <button class="preset" data-preset="gaming">🎮 Gaming</button>
+            <button class="preset" data-preset="balanced">✨ Do a bit of everything</button>
+          </div>
+          <p class="quiz-foot">It’s a recommendation, not a purchase. You can review and change every part before saving.</p>
+        </div>
+        <div class="parts" id="parts"></div>
+        <p class="parts-note">Displayed component prices are <b>planning estimates in Botswana pula</b>, not guaranteed offers or current stock. Check the exact model, warranty, compatibility and final price with your chosen shop. You can edit every component estimate here.</p>
+      </article>
+
+      <aside class="card summary" aria-live="polite">
+        <div class="summary-head"><div class="eyebrow">YOUR CURRENT ESTIMATE</div><h3 id="buildTitle">Everyday desktop</h3><div class="summary-total" id="total">P 0</div><div class="budget-bar"><div id="budgetFill" class="budget-fill"></div></div><div class="budget-label"><span>Build cost</span><span id="budgetLabel">Adjust parts to begin</span></div></div>
+        <div class="stats-box">
+          <div class="mini-stat"><small>CPU · multitasking</small><b id="cpuStat">—</b></div>
+          <div class="mini-stat"><small>Graphics · 1080p</small><b id="gpuStat">—</b></div>
+          <div class="mini-stat"><small>Memory</small><b id="ramStat">—</b></div>
+          <div class="mini-stat"><small>Storage</small><b id="ssdStat">—</b></div>
+        </div>
+        <div class="rating"><h4 class="rating-title">A good fit for…</h4>
+          <div class="score-row"><label>Office</label><div class="meter"><span id="officeBar"></span></div><output id="officeScore">—</output></div>
+          <div class="score-row"><label>Coding</label><div class="meter"><span id="codeBar"></span></div><output id="codeScore">—</output></div>
+          <div class="score-row"><label>Editing</label><div class="meter"><span id="editBar"></span></div><output id="editScore">—</output></div>
+          <div class="score-row"><label>Gaming</label><div class="meter"><span id="gameBar"></span></div><output id="gameScore">—</output></div>
+        </div>
+        <p class="verdict" id="verdict">Choose a use-case starting point to see how this build might suit your needs.</p>
+        <div class="compat"><h4>Compatibility check</h4><div id="checks"></div></div>
+        <div class="summary-actions"><button class="btn" id="copyBtn">Copy shop list</button><button class="btn" id="printBtn">Print / save PDF</button><button class="btn" id="saveBtn">Save this build</button><button class="btn" id="resetBtn">Start again</button></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="starter">
+  <div class="section-head"><div><div class="eyebrow">03 · A friendly place to begin</div><h2>Not sure what to choose?</h2></div><p>Pick what you’re trying to do. We’ll set up a sensible baseline in the builder for you to review.</p></div>
+  <div class="guides">
+    <button class="guide" data-goal="family"><i>⌂</i><b>“It’s for Mum’s photos”</b><span>Web browsing, email, family photos and video calls. Start with dependable everyday parts and room for your files.</span></button>
+    <button class="guide" data-goal="office"><i>▤</i><b>“Work, school or everyday”</b><span>Documents, spreadsheets, meetings and many browser tabs. Keep it responsive and practical.</span></button>
+    <button class="guide" data-goal="code"><i>⌘</i><b>“I want to learn coding”</b><span>A flexible setup for an editor, development tools, browser windows and multitasking.</span></button>
+    <button class="guide" data-goal="edit"><i>◩</i><b>“I make videos or photos”</b><span>More memory, speedy storage and graphics acceleration to help with creative workloads.</span></button>
+    <button class="guide" data-goal="gaming"><i>✳</i><b>“I want to play games”</b><span>Give the graphics card its share of the budget, then match the CPU, screen and power supply.</span></button>
+    <button class="guide" data-goal="balanced"><i>✦</i><b>“A little bit of everything”</b><span>A versatile starting point for study, entertainment, creative tasks and a range of games.</span></button>
+  </div>
+  <div class="preset-results" id="presetResults" aria-live="polite"></div>
+</section>
+
+<section class="section market" id="market">
+  <div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">04 · Local context</div><h2>Building new, or buying ready-made?</h2></div><p>Sometimes a complete PC is the right answer. These examples offer a starting point for comparing a custom parts list with advertised Botswana options.</p></div>
+    <div class="market-grid">
+      <article class="market-card"><h3>Everyday prebuilt desktop · example</h3><div class="market-price">From P14,640</div><p>Oreka Technologies lists an Acer desktop at this advertised price. Ask for the exact CPU, RAM, storage, warranty and included accessories before you compare.</p><a href="https://store.orekatech.co.bw/category/desktops/" target="_blank" rel="noopener">Check Oreka listings ↗</a></article>
+      <article class="market-card"><h3>Entry gaming desktop · example</h3><div class="market-price">Around P14,039</div><p>GCC Gamers lists a Core i5-14400F / RTX 3050 example at this advertised promotional price. Promotions, availability and configurations can change.</p><a href="https://gccgamers.com/bw/category/gaming-desktops" target="_blank" rel="noopener">Check GCC Gamers listings ↗</a></article>
+      <article class="market-card"><h3>Mainstream gaming desktop · example</h3><div class="market-price">Around P21,821</div><p>One GCC Gamers listing pairs a Core i5-14400F, 16 GB DDR5 and RTX 5060. Compare the exact component models and included support.</p><a href="https://gccgamers.com/bw/category/gaming-desktops" target="_blank" rel="noopener">See available gaming PCs ↗</a></article>
+      <article class="market-card"><h3>Business desktop · example</h3><div class="market-price">From P19,525</div><p>Oreka lists a Lenovo Neo 50S G6 at this advertised price. Business desktops can be convenient when support, setup and a warranty matter.</p><a href="https://store.orekatech.co.bw/category/desktops/" target="_blank" rel="noopener">Compare local desktops ↗</a></article>
+    </div>
+    <div class="market-note"><b>A useful budget check:</b> A custom tower estimate is not the whole desk setup. Separately consider a monitor, keyboard, mouse, Windows or other software, delivery, assembly, and a small allowance for price differences. The prebuilt examples above were checked against the linked Botswana shop listings on 22 December 2026; they are examples, not an endorsement or a live feed.</div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap foot"><b>PULATECH · A little local, a lot universal.</b><span>Independent planning tool. Verify your final parts and prices with your retailer.</span></div></footer>
+<div class="dialog-bg" id="dialogBg" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><h3 id="dialogTitle">Saved build</h3><p id="dialogText"></p><div class="dialog-buttons"><button class="btn" id="dialogClose">Close</button></div></div></div>
+
+<script>
+(() => {
+"use strict";
+
+// These are indicative planning estimates in BWP, not product quotes.
+// Retailer links and dated prebuilt examples above are provided separately.
+const catalog = {
+ cpu:[
+  {id:"r5-7600",name:"AMD Ryzen 5 7600 · 6-core",price:3500,socket:"AM5",score:5,igpu:true},
+  {id:"r5-5600",name:"AMD Ryzen 5 5600 · 6-core",price:2200,socket:"AM4",score:4,igpu:false},
+  {id:"r7-7700",name:"AMD Ryzen 7 7700 · 8-core",price:4600,socket:"AM5",score:7,igpu:true},
+  {id:"r7-9700x",name:"AMD Ryzen 7 9700X · 8-core",price:5600,socket:"AM5",score:8,igpu:true},
+  {id:"i5-14400",name:"Intel Core i5-14400 · 10-core",price:3600,socket:"LGA1700",score:6,igpu:true},
+  {id:"i7-14700",name:"Intel Core i7-14700 · 20-core",price:6000,socket:"LGA1700",score:9,igpu:true}
+ ],
+ board:[
+  {id:"am5-entry",name:"AM5 · B650 board",price:3000,socket:"AM5",ram:"DDR5",watts:0},
+  {id:"am5-plus",name:"AM5 · B650 Wi-Fi board",price:3900,socket:"AM5",ram:"DDR5",watts:0},
+  {id:"am4-entry",name:"AM4 · B550 board",price:2000,socket:"AM4",ram:"DDR4",watts:0},
+  {id:"intel-entry",name:"LGA1700 · B760 DDR5 board",price:3200,socket:"LGA1700",ram:"DDR5",watts:0},
+  {id:"intel-ddr4",name:"LGA1700 · B760 DDR4 board",price:2800,socket:"LGA1700",ram:"DDR4",watts:0}
+ ],
+ ram:[
+  {id:"16-ddr4",name:"16 GB · DDR4 (2 × 8 GB)",price:950,standard:"DDR4",capacity:16},
+  {id:"32-ddr4",name:"32 GB · DDR4 (2 × 16 GB)",price:1500,standard:"DDR4",capacity:32},
+  {id:"16-ddr5",name:"16 GB · DDR5 (2 × 8 GB)",price:1300,standard:"DDR5",capacity:16},
+  {id:"32-ddr5",name:"32 GB · DDR5 (2 × 16 GB)",price:2000,standard:"DDR5",capacity:32},
+  {id:"64-ddr5",name:"64 GB · DDR5 (2 × 32 GB)",price:3800,standard:"DDR5",capacity:64}
+ ],
+ gpu:[
+  {id:"igpu",name:"Integrated graphics · no extra card",price:0,level:1,watts:0},
+  {id:"rx6600",name:"AMD Radeon RX 6600 · 8 GB",price:4500,level:4,watts:160},
+  {id:"rtx5060",name:"NVIDIA RTX 5060 · 8 GB",price:7900,level:6,watts:180},
+  {id:"rx9060",name:"AMD Radeon RX 9060 XT · 16 GB",price:10500,level:7,watts:220},
+  {id:"rtx5070",name:"NVIDIA RTX 5070 · 12 GB",price:14500,level:9,watts:250}
+ ],
+ ssd:[
+  {id:"500nvme",name:"500 GB · NVMe SSD",price:800,capacity:500},
+  {id:"1tbnvme",name:"1 TB · NVMe SSD",price:1250,capacity:1000},
+  {id:"2tbnvme",name:"2 TB · NVMe SSD",price:2100,capacity:2000},
+  {id:"4tbnvme",name:"4 TB · NVMe SSD",price:4300,capacity:4000}
+ ],
+ psu:[
+  {id:"550bronze",name:"550 W · 80+ Bronze PSU",price:1000,watts:550},
+  {id:"650bronze",name:"650 W · 80+ Bronze PSU",price:1450,watts:650},
+  {id:"750gold",name:"750 W · 80+ Gold PSU",price:2100,watts:750},
+  {id:"850gold",name:"850 W · 80+ Gold PSU",price:2800,watts:850}
+ ],
+ case:[
+  {id:"basic",name:"Airflow mATX case",price:1100,format:"mATX"},
+  {id:"mid",name:"Airflow ATX mid-tower",price:1600,format:"ATX"},
+  {id:"premium",name:"Premium airflow case",price:2600,format:"ATX"}
+ ],
+ cooling:[
+  {id:"stock",name:"Included CPU cooler · verify CPU box",price:0},
+  {id:"air",name:"Aftermarket tower air cooler",price:850},
+  {id:"aio",name:"240 mm liquid cooler",price:1900}
+ ],
+ extras:[
+  {id:"none",name:"No monitor included",price:0},
+  {id:"basic",name:"24-inch 1080p · 75 Hz monitor",price:1800},
+  {id:"gaming",name:"24-inch 1080p · 165 Hz monitor",price:2900},
+  {id:"creator",name:"27-inch 1440p · IPS monitor",price:4400}
+ ],
+ peripherals:[
+  {id:"none",name:"Existing keyboard & mouse",price:0},
+  {id:"basic",name:"Basic keyboard & mouse set",price:350},
+  {id:"wireless",name:"Wireless keyboard & mouse set",price:750},
+  {id:"gaming",name:"Gaming keyboard & mouse set",price:1200}
+ ],
+ ups:[
+  {id:"none",name:"No UPS / backup power",price:0},
+  {id:"line",name:"Line-interactive UPS · 850 VA",price:1400},
+  {id:"strong",name:"Line-interactive UPS · 1,500 VA",price:2600}
+ ],
+ os:[
+  {id:"linux",name:"Linux · free; install yourself",price:0},
+  {id:"windows",name:"Windows licence · verify genuine local price",price:1900},
+  {id:"none",name:"No operating system included",price:0}
+ ]
+};
+
+const partDefs=[
+ {key:"cpu",title:"Processor",hint:"CPU · sets motherboard socket"},
+ {key:"board",title:"Motherboard",hint:"Must match CPU socket and RAM type"},
+ {key:"ram",title:"Memory",hint:"Capacity and generation"},
+ {key:"gpu",title:"Graphics",hint:"Gaming / creative acceleration"},
+ {key:"ssd",title:"Storage",hint:"Space for apps and files"},
+ {key:"psu",title:"Power supply",hint:"Choose dependable power"},
+ {key:"case",title:"Computer case",hint:"Physical size / airflow"},
+ {key:"cooling",title:"CPU cooler",hint:"Check included cooler support"},
+ {key:"extras",title:"Monitor",hint:"Optional · complete setup"},
+ {key:"peripherals",title:"Keyboard & mouse",hint:"Optional · complete setup"},
+ {key:"ups",title:"UPS / power backup",hint:"Optional · outages / surges"},
+ {key:"os",title:"Operating system",hint:"Optional · licence / Linux"}
+];
+
+let selections={
+ cpu:"r5-7600",board:"am5-entry",ram:"32-ddr5",gpu:"igpu",
+ ssd:"1tbnvme",psu:"550bronze",case:"basic",cooling:"stock",
+ extras:"none",peripherals:"none",ups:"none",os:"linux"
+};
+let budget=20000;
+const customPrices={};
+const partsRoot=document.getElementById("parts");
+
+function item(key,id){return catalog[key].find(x=>x.id===id)}
+function money(amount){return new Intl.NumberFormat("en-BW",{style:"currency",currency:"BWP",maximumFractionDigits:0}).format(Number(amount)||0)}
+function selected(key){return item(key,selections[key])}
+function currentPrice(key){return customPrices[key]??selected(key).price}
+
+function renderParts(){
+ partsRoot.innerHTML="";
+ partDefs.forEach(def=>{
+  const row=document.createElement("div");row.className="part";
+  const name=document.createElement("div");name.className="part-name";
+  name.append(document.createTextNode(def.title));
+  const small=document.createElement("small");small.textContent=def.hint;name.append(small);
+  const select=document.createElement("select");select.dataset.part=def.key;select.setAttribute("aria-label",def.title);
+  catalog[def.key].forEach(option=>{
+   const node=document.createElement("option");node.value=option.id;
+   node.textContent=option.name+(option.price===0?" · Included / free":"");
+   node.selected=option.id===selections[def.key];select.append(node);
+  });
+  select.addEventListener("change",()=>{
+   selections[def.key]=select.value;delete customPrices[def.key];
+   // Where possible, moving to a new CPU socket selects a matching motherboard.
+   if(def.key==="cpu"){
+    const socket=selected("cpu").socket;
+    if(selected("board").socket!==socket){
+     const compatibleBoard=catalog.board.find(b=>b.socket===socket);
+     if(compatibleBoard)selections.board=compatibleBoard.id;
+     const board=selected("board");
+     const compatibleRam=catalog.ram.find(r=>r.standard===board.ram&&r.capacity>=16);
+     if(compatibleRam&&selected("ram").standard!==board.ram)selections.ram=compatibleRam.id;
+    }
+   }
+   // Board generation determines compatible memory; automatically avoid a mismatch.
+   if(def.key==="board"){
+    const standard=selected("board").ram;
+    if(selected("ram").standard!==standard){
+     const compatibleRam=catalog.ram.find(r=>r.standard===standard&&r.capacity>=16);
+     if(compatibleRam)selections.ram=compatibleRam.id;
+    }
+   }
+   renderParts();update();
+  });
+  const cost=document.createElement("div");cost.className="part-price";
+  const amount=document.createElement("span");amount.textContent=money(currentPrice(def.key));
+  const edit=document.createElement("input");edit.className="price-input";edit.type="number";
+  edit.min="0";edit.step="50";edit.value=currentPrice(def.key);edit.title="Edit local shop estimate for "+def.title;
+  edit.setAttribute("aria-label","Estimated price for "+def.title+" in Botswana pula");
+  edit.addEventListener("change",()=>{
+   const value=Math.max(0,Number(edit.value)||0);customPrices[def.key]=value;
+   amount.textContent=money(value);edit.value=value;update();
+  });
+  const hint=document.createElement("span");hint.className="custom-price";hint.textContent="editable estimate";
+  cost.append(amount,edit,hint);row.append(name,select,cost);partsRoot.append(row);
+ });
+}
+function total(){return partDefs.reduce((sum,d)=>sum+currentPrice(d.key),0)}
+function checks(){
+ const out=[];
+ const cpu=selected("cpu"),board=selected("board"),ram=selected("ram"),gpu=selected("gpu"),psu=selected("psu"),cse=selected("case");
+ out.push(cpu.socket===board.socket?
+  ["ok",`CPU socket ${cpu.socket} matches motherboard.`]:
+  ["error",`Socket mismatch: ${cpu.socket} CPU; ${board.socket} motherboard.`]);
+ out.push(board.ram===ram.standard?
+  ["ok",`${ram.standard} memory matches the motherboard.`]:
+  ["error",`${board.ram} motherboard and ${ram.standard} RAM do not match.`]);
+ if(gpu.level>1){
+  const required=gpu.watts+Math.ceil(cpu.score*30)+100;
+  out.push(psu.watts>=required?
+   ["ok",`PSU capacity is a reasonable paper estimate for this GPU.`]:
+   ["warn",`Power supply may be undersized; check the GPU maker’s recommended PSU and connectors.`]);
+ }else out.push(["ok","Integrated graphics selected; no separate graphics card to power."]);
+ if(cpu.igpu===false&&gpu.level===1)out.push(["error","This CPU needs a separate graphics card to produce a display signal."]);
+ else if(gpu.level===1&&cpu.igpu)out.push(["ok","This CPU has integrated graphics for everyday display use."]);
+ if(cse.format==="mATX"&&board.id==="am5-plus")out.push(["warn","Check the exact motherboard size: the selected Wi-Fi board may need an ATX case."]);
+ else out.push(["ok","Verify motherboard size, graphics-card length and cooler height with exact models."]);
+ out.push(["warn","Check motherboard CPU support / BIOS, included cooler, power connectors and warranty before paying."]);
+ return out;
+}
+function scores(){
+ const cpu=selected("cpu"),ram=selected("ram"),gpu=selected("gpu"),ssd=selected("ssd");
+ const graphics=Math.min(10,gpu.level);
+ const cap=ram.capacity;
+ return {
+  office:Math.round(Math.min(10,4+cpu.score*.38+Math.min(cap,32)*.055+(ssd.capacity>=500?.7:0))),
+  code:Math.round(Math.min(10,3+cpu.score*.48+Math.min(cap,64)*.055)),
+  edit:Math.round(Math.min(10,2+cpu.score*.35+Math.min(cap,64)*.065+graphics*.34+(ssd.capacity>=1000?.5:0))),
+  game:Math.round(Math.min(10,1+graphics*.88+cpu.score*.19+Math.min(cap,32)*.035))
+ };
+}
+function update(){
+ const cost=total(),s=scores(),gpu=selected("gpu"),ram=selected("ram");
+ document.getElementById("total").textContent=money(cost);
+ document.getElementById("budgetFill").style.width=Math.min(100,cost/budget*100)+"%";
+ document.getElementById("budgetLabel").textContent=cost<=budget?`${money(budget-cost)} under ${money(budget)} budget`:`${money(cost-budget)} over ${money(budget)} budget`;
+ document.getElementById("cpuStat").textContent=selected("cpu").name.split(" · ")[0];
+ document.getElementById("gpuStat").textContent=gpu.level===1?"Integrated":`${gpu.level}/10 · discrete`;
+ document.getElementById("ramStat").textContent=`${ram.capacity} GB ${ram.standard}`;
+ document.getElementById("ssdStat").textContent=selected("ssd").capacity>=1000?selected("ssd").capacity/1000+" TB":selected("ssd").capacity+" GB";
+ for(const [key,id] of [["office","office"],["code","code"],["edit","edit"],["game","game"]]){
+  document.getElementById(id+"Bar").style.width=s[key]*10+"%";
+  document.getElementById(id+"Score").textContent=s[key]+"/10";
+ }
+ const keys=Object.keys(selections);
+ const label=keys.find(key=>selections[key]===selections[key]);void label;
+ const checksRoot=document.getElementById("checks");checksRoot.replaceChildren();
+ checks().forEach(([kind,text])=>{
+  const el=document.createElement("div");el.className="check "+(kind==="ok"?"":kind);el.textContent=text;checksRoot.append(el);
+ });
+ let best=Object.entries(s).sort((a,b)=>b[1]-a[1])[0][0];
+ const names={office:"office and study",code:"coding and multitasking",edit:"creative work",game:"gaming"};
+ document.getElementById("verdict").textContent=`Best fit right now: ${names[best]}. These are relative planning scores, not benchmark results or guaranteed game frame rates. Real performance depends on the exact parts, software, screen and workload.`;
+ document.getElementById("buildTitle").textContent=cost>budget?"Your custom PC · over budget":"Your custom PC · "+(cost<budget*.65?"everyday":"balanced");
+}
+const presets={
+ family:{cpu:"r5-5600",board:"am4-entry",ram:"32-ddr4",gpu:"igpu",ssd:"2tbnvme",psu:"550bronze",case:"basic",cooling:"stock",extras:"basic",peripherals:"basic",ups:"line",os:"windows"},
+ office:{cpu:"r5-5600",board:"am4-entry",ram:"16-ddr4",gpu:"igpu",ssd:"1tbnvme",psu:"550bronze",case:"basic",cooling:"stock",extras:"basic",peripherals:"basic",ups:"none",os:"windows"},
+ code:{cpu:"r7-7700",board:"am5-entry",ram:"32-ddr5",gpu:"igpu",ssd:"1tbnvme",psu:"550bronze",case:"basic",cooling:"stock",extras:"basic",peripherals:"basic",ups:"none",os:"linux"},
+ edit:{cpu:"r7-9700x",board:"am5-plus",ram:"64-ddr5",gpu:"rx9060",ssd:"2tbnvme",psu:"750gold",case:"mid",cooling:"air",extras:"creator",peripherals:"basic",ups:"line",os:"windows"},
+ gaming:{cpu:"r5-7600",board:"am5-entry",ram:"32-ddr5",gpu:"rtx5060",ssd:"1tbnvme",psu:"650bronze",case:"mid",cooling:"stock",extras:"gaming",peripherals:"gaming",ups:"line",os:"windows"},
+ balanced:{cpu:"r5-7600",board:"am5-entry",ram:"32-ddr5",gpu:"rx6600",ssd:"1tbnvme",psu:"650bronze",case:"mid",cooling:"stock",extras:"basic",peripherals:"basic",ups:"line",os:"windows"}
+};
+const descriptions={
+ family:"A friendly family setup: everyday apps, photo storage, video calls and a monitor with keyboard and mouse. A large SSD helps keep personal files together. Ask the retailer to install and test it, and make a backup for precious photos.",
+ office:"A practical PC for school, browsing, documents and calls. Integrated graphics keeps the list simple. This example includes a display and basic input set; check whether your monitor needs a cable or webcam.",
+ code:"A comfortable learning and development machine with an 8-core processor, 32 GB RAM and Linux option. Integrated graphics saves budget. Add a discrete GPU later if your projects grow into GPU rendering or games.",
+ edit:"A creative workstation starting point with more memory, faster graphics and roomy NVMe storage. Check the specific editing app’s requirements; 4K timelines, effects and colour work can use much more memory and storage.",
+ gaming:"A balanced 1080p gaming starting point with a dedicated graphics card and high-refresh monitor. Game performance varies; compare independent reviews for the actual GPU, target game and resolution.",
+ balanced:"A flexible everyday build with a discrete graphics card for a range of creative and gaming uses. An existing monitor or keyboard can lower the total; upgrade memory or storage if your projects need more."
+};
+function applyPreset(key){
+ Object.assign(selections,presets[key]);Object.keys(customPrices).forEach(k=>delete customPrices[k]);
+ renderParts();update();
+ document.querySelectorAll(".preset").forEach(button=>button.classList.toggle("active",button.dataset.preset===key));
+ const results=document.getElementById("presetResults");
+ results.innerHTML=`<strong>${key==="family"?"A comfortable family computer":key==="office"?"A practical everyday desktop":key==="code"?"A flexible coding starter":key==="edit"?"A creative-work starting point":key==="gaming"?"A 1080p gaming starting point":"A balanced all-round PC"}</strong>${descriptions[key]} Prices shown in the builder are editable estimates; they are not a quote.`;
+ results.classList.add("visible");
+ document.getElementById("builder").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+document.getElementById("presets").addEventListener("click",event=>{
+ const button=event.target.closest("[data-preset]");if(button)applyPreset(button.dataset.preset);
+});
+document.querySelectorAll("[data-goal]").forEach(button=>button.addEventListener("click",()=>applyPreset(button.dataset.goal)));
+
+function shopText(){
+ const lines=["PULATECH · CUSTOM DESKTOP BUILD","Indicative estimates in Botswana pula (BWP) · Verify live availability and exact models with your shop.",""];
+ partDefs.forEach(d=>lines.push(`${d.title}: ${selected(d.key).name} — ${money(currentPrice(d.key))}`));
+ lines.push("",`ESTIMATED TOTAL: ${money(total())}`,"","Compatibility notes:");
+ checks().forEach(([kind,text])=>lines.push(`${kind==="ok"?"✓":kind==="error"?"FIX":"CHECK"} ${text}`));
+ lines.push("","Monitor resolution, warranties, assembly, delivery, software licensing and current stock should be confirmed before purchase.");
+ return lines.join("\n");
+}
+function dialog(message,title="Your build"){
+ document.getElementById("dialogTitle").textContent=title;
+ document.getElementById("dialogText").textContent=message;
+ document.getElementById("dialogBg").classList.add("open");
+ document.getElementById("dialogClose").focus();
+}
+document.getElementById("dialogClose").addEventListener("click",()=>document.getElementById("dialogBg").classList.remove("open"));
+document.getElementById("dialogBg").addEventListener("click",event=>{if(event.target.id==="dialogBg")event.currentTarget.classList.remove("open")});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")document.getElementById("dialogBg").classList.remove("open")});
+
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(shopText());dialog("Your itemized parts list is copied. Paste it into a message or bring it to your chosen computer shop.","Copied for the shop")}
+ catch{dialog(shopText(),"Copy this shop list")}
+});
+document.getElementById("printBtn").addEventListener("click",()=>window.print());
+document.getElementById("saveBtn").addEventListener("click",()=>{
+ const snapshot={app:"PulaTech PC Builder",version:1,savedAt:new Date().toISOString(),budget,selections,customPrices};
+ try{localStorage.setItem("pulatech-pc-build-v1",JSON.stringify(snapshot));dialog("Your current build is saved in this browser. It will still be here when you return on this device.","Build saved")}
+ catch{dialog("This browser could not save your build. Try Copy shop list or Print / save PDF.","Could not save")}
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+ selections={cpu:"r5-7600",board:"am5-entry",ram:"32-ddr5",gpu:"igpu",ssd:"1tbnvme",psu:"550bronze",case:"basic",cooling:"stock",extras:"none",peripherals:"none",ups:"none",os:"linux"};
+ Object.keys(customPrices).forEach(k=>delete customPrices[k]);
+ document.querySelectorAll(".preset").forEach(button=>button.classList.remove("active"));
+ document.getElementById("presetResults").classList.remove("visible");
+ renderParts();update();
+});
+renderParts();update();
+
+})();
+</script>
+</body>
+</html>
